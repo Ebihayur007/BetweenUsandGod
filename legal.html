@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Legal — Between Us & God</title>
+  <meta name="description" content="Privacy Policy, Disclaimer, and Terms of Use for Between Us & God.">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --deep:    #162a16;
+      --forest:  #1e3d1e;
+      --green:   #2d5e2d;
+      --pale:    #d4ebd4;
+      --cream:   #faf6ef;
+      --warm:    #f4ede0;
+      --sand:    #e8d8c4;
+      --gold:    #b8924a;
+      --gold-lt: #d4aa6a;
+      --text:    #1a1a1a;
+      --muted:   #6b6b6b;
+      --white:   #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.4;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000; padding: 0 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      background: rgba(22,42,22,0.96);
+      box-shadow: 0 2px 30px rgba(0,0,0,0.15);
+      backdrop-filter: blur(10px);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 600;
+      color: var(--white); letter-spacing: 0.02em;
+      text-decoration: none; line-height: 1.2;
+    }
+    .nav-logo span {
+      display: block; font-size: 0.6rem;
+      font-family: 'Outfit', sans-serif; font-weight: 300;
+      letter-spacing: 0.25em; color: var(--gold-lt); text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem; font-weight: 400;
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.3s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute;
+      bottom: -4px; left: 0; width: 0; height: 1px;
+      background: var(--gold-lt); transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold-lt); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      font-size: 0.75rem !important; font-weight: 500 !important;
+      color: var(--deep) !important; background: var(--gold-lt);
+      padding: 9px 22px; border-radius: 2px;
+      letter-spacing: 0.08em !important; transition: background 0.3s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--gold) !important; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .hamburger span { width: 24px; height: 2px; background: white; border-radius: 2px; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      min-height: 42vh;
+      background: var(--deep);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 130px 8vw 80px;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(45,94,45,0.28) 0%, transparent 70%);
+      top: -150px; left: -150px;
+    }
+    .page-hero::after {
+      content: ''; position: absolute;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,146,74,0.1) 0%, transparent 70%);
+      bottom: -100px; right: -100px;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 680px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold-lt); margin-bottom: 22px;
+      opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; width: 28px; height: 1px; background: var(--gold);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 300; color: var(--white); line-height: 1.1;
+      margin-bottom: 20px;
+      opacity: 0; animation: fadeUp 0.9s ease 0.35s forwards;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-lt); }
+    .hero-sub {
+      font-size: 0.88rem; font-weight: 300;
+      color: rgba(255,255,255,0.5); line-height: 1.9;
+      opacity: 0; animation: fadeUp 0.9s ease 0.5s forwards;
+    }
+
+    /* ── TAB SWITCHER ── */
+    .tab-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--sand);
+      padding: 0 8vw;
+      position: sticky; top: 72px; z-index: 900;
+      display: flex; gap: 0;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 18px 28px;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); background: none;
+      border: none; border-bottom: 2px solid transparent;
+      cursor: pointer; transition: color 0.3s, border-color 0.3s;
+      white-space: nowrap; margin-bottom: -1px;
+    }
+    .tab-btn:hover { color: var(--deep); }
+    .tab-btn.active { color: var(--deep); border-bottom-color: var(--gold); font-weight: 600; }
+
+    /* ── MAIN LAYOUT ── */
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 70px;
+      padding: 80px 8vw 100px;
+      align-items: start;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ── DOCUMENT PANELS ── */
+    .legal-doc { display: none; }
+    .legal-doc.active { display: block; }
+
+    .doc-meta {
+      display: flex; align-items: center; gap: 20px;
+      margin-bottom: 48px; flex-wrap: wrap;
+    }
+    .doc-badge {
+      font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(184,146,74,0.35);
+      padding: 5px 14px; border-radius: 20px;
+    }
+    .doc-date {
+      font-size: 0.78rem; font-weight: 300; color: var(--muted);
+    }
+    .doc-reading-time {
+      font-size: 0.78rem; font-weight: 300; color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* Section blocks */
+    .legal-section {
+      margin-bottom: 56px;
+      scroll-margin-top: 140px;
+    }
+    .legal-section-num {
+      font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    .legal-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 500;
+      color: var(--deep); line-height: 1.2; margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--sand);
+    }
+    .legal-section h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 500;
+      color: var(--deep); margin: 28px 0 12px;
+    }
+    .legal-section p {
+      font-size: 0.9rem; font-weight: 300;
+      color: var(--muted); line-height: 1.95;
+      margin-bottom: 16px;
+    }
+    .legal-section p strong { color: var(--deep); font-weight: 500; }
+    .legal-section ul {
+      list-style: none; margin: 16px 0 20px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .legal-section ul li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.88rem; font-weight: 300;
+      color: var(--muted); line-height: 1.75;
+    }
+    .legal-section ul li::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); flex-shrink: 0; margin-top: 8px;
+    }
+
+    /* Highlight box */
+    .legal-highlight {
+      background: var(--warm); border-left: 3px solid var(--gold);
+      border-radius: 0 4px 4px 0; padding: 20px 24px;
+      margin: 24px 0;
+    }
+    .legal-highlight p {
+      font-size: 0.88rem; font-weight: 400;
+      color: var(--deep); line-height: 1.8; margin: 0;
+    }
+    .legal-highlight p em { font-style: italic; color: var(--green); }
+
+    /* Contact box */
+    .legal-contact {
+      background: var(--deep); border-radius: 4px;
+      padding: 32px 36px; margin-top: 48px;
+      display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+    }
+    .lc-icon { font-size: 2.5rem; }
+    .lc-text { flex: 1; }
+    .lc-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 500;
+      color: var(--white); margin-bottom: 6px;
+    }
+    .lc-sub { font-size: 0.83rem; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .lc-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--deep); background: var(--gold-lt);
+      padding: 12px 24px; border-radius: 2px;
+      text-decoration: none; white-space: nowrap;
+      transition: background 0.3s;
+    }
+    .lc-link:hover { background: var(--gold); }
+
+    /* ── SIDEBAR ── */
+    .legal-sidebar { position: sticky; top: 140px; }
+
+    .sidebar-nav {
+      background: var(--white); border: 1px solid var(--sand);
+      border-radius: 4px; overflow: hidden; margin-bottom: 20px;
+    }
+    .sidebar-nav-header {
+      background: var(--deep); padding: 16px 20px;
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-lt);
+    }
+    .sidebar-nav-list { list-style: none; padding: 8px 0; }
+    .sidebar-nav-list li a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 20px; font-size: 0.82rem; font-weight: 300;
+      color: var(--muted); text-decoration: none;
+      transition: color 0.3s, background 0.3s;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-nav-list li a:hover {
+      color: var(--green); background: var(--pale);
+      border-left-color: var(--gold);
+    }
+    .sidebar-nav-list li a span { font-size: 0.75rem; }
+
+    .sidebar-info {
+      background: var(--warm); border: 1px solid var(--sand);
+      border-radius: 4px; padding: 24px; margin-bottom: 20px;
+    }
+    .sidebar-info-title {
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--deep); margin-bottom: 14px;
+    }
+    .sidebar-info p {
+      font-size: 0.8rem; font-weight: 300;
+      color: var(--muted); line-height: 1.75; margin-bottom: 10px;
+    }
+    .sidebar-info p:last-child { margin-bottom: 0; }
+
+    .sidebar-docs {
+      background: var(--white); border: 1px solid var(--sand);
+      border-radius: 4px; overflow: hidden;
+    }
+    .sidebar-docs-header {
+      padding: 14px 20px; background: var(--forest);
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-lt);
+    }
+    .doc-link-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 20px; border-bottom: 1px solid var(--pale);
+      cursor: pointer; transition: background 0.3s;
+    }
+    .doc-link-item:last-child { border-bottom: none; }
+    .doc-link-item:hover { background: var(--pale); }
+    .doc-link-icon { font-size: 1.1rem; }
+    .doc-link-text {}
+    .doc-link-name { font-size: 0.82rem; font-weight: 400; color: var(--deep); }
+    .doc-link-date { font-size: 0.7rem; font-weight: 300; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--deep); padding: 80px 8vw 40px; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px; padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 40px;
+    }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+    .footer-tagline { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-lt); margin-bottom: 20px; }
+    .footer-about { font-size: 0.83rem; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.8; margin-bottom: 28px; }
+    .footer-socials { display: flex; gap: 12px; }
+    .social-btn { width: 36px; height: 36px; border-radius: 2px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: background 0.3s, color 0.3s; }
+    .social-btn:hover { background: var(--gold); color: var(--deep); }
+    .footer-col-title { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--white); margin-bottom: 22px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { font-size: 0.83rem; font-weight: 300; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--gold-lt); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: rgba(255,255,255,0.25); flex-wrap: wrap; gap: 12px; }
+    .footer-bottom a { color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.3s; }
+    .footer-bottom a:hover { color: var(--gold-lt); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .legal-layout { grid-template-columns: 1fr; }
+      .legal-sidebar { position: static; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 560px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .legal-contact { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      Between Us & God
+      <span>Faith · Marriage · Becoming</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="series.html">Series</a></li>
+      <li><a href="contact.html">Connect</a></li>
+      <li><a href="series.html#optin" class="nav-cta">Free Gift 🎁</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <!-- ── MOBILE MENU ── -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="about.html">Our Story</a>
+    <a href="blog.html">Blog</a>
+    <a href="series.html">Series</a>
+    <a href="contact.html">Connect</a>
+    <a href="series.html#optin" style="color:var(--gold-lt);font-weight:600;">Free Gift 🎁</a>
+  </div>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Legal & Policies</div>
+      <h1 class="hero-title">Clear. Honest. <em>Transparent.</em></h1>
+      <p class="hero-sub">This page contains our Privacy Policy, Disclaimer, and Terms of Use. We keep these plain, readable, and free of legal jargon wherever possible — because you deserve to understand what you're agreeing to.</p>
+    </div>
+  </section>
+
+  <!-- ── TAB BAR ── -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchDoc('privacy', this)">🔒 Privacy Policy</button>
+    <button class="tab-btn" onclick="switchDoc('disclaimer', this)">⚠️ Disclaimer</button>
+    <button class="tab-btn" onclick="switchDoc('terms', this)">📋 Terms of Use</button>
+  </div>
+
+  <!-- ── MAIN LAYOUT ── -->
+  <div class="legal-layout">
+
+    <!-- ══ DOCUMENT AREA ══ -->
+    <main>
+
+      <!-- ─── PRIVACY POLICY ─── -->
+      <div class="legal-doc active" id="doc-privacy">
+
+        <div class="doc-meta">
+          <span class="doc-badge">Privacy Policy</span>
+          <span class="doc-date">Last updated: January 2025</span>
+          <span class="doc-reading-time">⏱ 4 min read</span>
+        </div>
+
+        <div class="legal-section" id="pp-intro">
+          <div class="legal-section-num">01 — Introduction</div>
+          <h2>Our Commitment to Your Privacy</h2>
+          <p>Welcome to Between Us & God ("the Blog", "we", "us", or "our"). This Privacy Policy explains how we collect, use, and protect your personal information when you visit <strong>betweenusandgod.com</strong> or interact with our content and email list.</p>
+          <p>We take your privacy seriously. This is a personal faith and marriage blog, not a corporation — and we treat the information you share with us with care, discretion, and respect.</p>
+          <div class="legal-highlight">
+            <p><em>Plain English version:</em> We collect only what we need, we don't sell your data, and we'll always be upfront about how we use what you share with us.</p>
+          </div>
+        </div>
+
+        <div class="legal-section" id="pp-collect">
+          <div class="legal-section-num">02 — Information We Collect</div>
+          <h2>What We Collect & Why</h2>
+          <h3>Information You Give Us Directly</h3>
+          <p>When you subscribe to our email list, download a free resource, or send us a message via the contact form, you may provide:</p>
+          <ul>
+            <li>Your first name (sometimes optional)</li>
+            <li>Your email address</li>
+            <li>Any message or prayer request you choose to share</li>
+          </ul>
+          <h3>Information Collected Automatically</h3>
+          <p>Like most websites, this blog automatically collects certain technical information when you visit, including:</p>
+          <ul>
+            <li>Your IP address and general location (country/city level)</li>
+            <li>Browser type and device information</li>
+            <li>Pages visited, time spent, and how you arrived at the site</li>
+            <li>Referring website or search terms</li>
+          </ul>
+          <p>This information is collected through <strong>Google Analytics</strong> and is used only to understand how people use the blog so we can improve it.</p>
+          <h3>Cookies</h3>
+          <p>This website uses cookies — small text files stored on your device — to enable certain functions and analyse site traffic. You can disable cookies in your browser settings, though some features of the site may not work correctly if you do.</p>
+        </div>
+
+        <div class="legal-section" id="pp-use">
+          <div class="legal-section-num">03 — How We Use Your Information</div>
+          <h2>What We Do With Your Data</h2>
+          <p>We use the information collected for the following purposes only:</p>
+          <ul>
+            <li>To send you email updates, new posts, and the free resources you signed up for</li>
+            <li>To respond to your contact form messages and prayer requests</li>
+            <li>To understand how people use this site and improve the content</li>
+            <li>To comply with legal obligations where applicable</li>
+          </ul>
+          <div class="legal-highlight">
+            <p><strong>We will never sell, rent, trade, or share your personal data with third parties for marketing purposes.</strong> Your email address belongs to you.</p>
+          </div>
+        </div>
+
+        <div class="legal-section" id="pp-third">
+          <div class="legal-section-num">04 — Third-Party Services</div>
+          <h2>Services We Use</h2>
+          <p>To run this blog effectively, we use a small number of trusted third-party tools. Each has its own privacy policy:</p>
+          <ul>
+            <li><strong>ConvertKit</strong> — email list management and delivery. Your email is stored in ConvertKit's servers. <a href="https://convertkit.com/privacy" target="_blank" style="color:var(--green);text-decoration:none;">View ConvertKit's Privacy Policy →</a></li>
+            <li><strong>Google Analytics</strong> — anonymous website traffic analysis. <a href="https://policies.google.com/privacy" target="_blank" style="color:var(--green);text-decoration:none;">View Google's Privacy Policy →</a></li>
+            <li><strong>Formspree / Contact Form</strong> — processes contact form submissions securely.</li>
+            <li><strong>Netlify</strong> — website hosting. Your visit data may pass through Netlify's servers.</li>
+          </ul>
+          <p>We carefully choose tools that respect user privacy. We do not use advertising platforms or allow third-party ad tracking on this site.</p>
+        </div>
+
+        <div class="legal-section" id="pp-rights">
+          <div class="legal-section-num">05 — Your Rights</div>
+          <h2>You Are in Control</h2>
+          <p>Depending on where you live, you may have the right to:</p>
+          <ul>
+            <li>Access the personal data we hold about you</li>
+            <li>Request correction of inaccurate information</li>
+            <li>Request deletion of your data ("right to be forgotten")</li>
+            <li>Withdraw consent for email communications at any time</li>
+            <li>Object to how your data is being processed</li>
+          </ul>
+          <h3>Unsubscribing from Emails</h3>
+          <p>Every email we send includes an unsubscribe link at the bottom. Click it at any time to stop receiving emails. No questions, no hard feelings — ever.</p>
+          <p>To request deletion of your data or for any other privacy-related query, contact us at <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1d75787171725d7f78696a787873686e7c73797a7279337e7270">[email&#160;protected]</a></strong>.</p>
+        </div>
+
+        <div class="legal-section" id="pp-children">
+          <div class="legal-section-num">06 — Children's Privacy</div>
+          <h2>This Blog is for Adults</h2>
+          <p>Between Us & God is intended for adults — specifically married or engaged couples. We do not knowingly collect personal information from anyone under the age of 18. If you believe a minor has submitted personal information to this site, please contact us immediately and we will delete it.</p>
+        </div>
+
+        <div class="legal-section" id="pp-changes">
+          <div class="legal-section-num">07 — Changes to This Policy</div>
+          <h2>Keeping This Up to Date</h2>
+          <p>We may update this Privacy Policy occasionally to reflect changes in how we operate or in applicable law. When we do, we'll update the "Last updated" date at the top of this page. We encourage you to check back periodically.</p>
+          <p>Your continued use of this website after any changes constitutes your acceptance of the updated policy.</p>
+        </div>
+
+        <div class="legal-contact">
+          <div class="lc-icon">✉️</div>
+          <div class="lc-text">
+            <div class="lc-title">Privacy Questions?</div>
+            <div class="lc-sub">If you have any questions about this Privacy Policy or how your data is handled, we're happy to answer them honestly and promptly.</div>
+          </div>
+          <a href="contact.html" class="lc-link">Contact Us →</a>
+        </div>
+
+      </div><!-- /privacy -->
+
+
+      <!-- ─── DISCLAIMER ─── -->
+      <div class="legal-doc" id="doc-disclaimer">
+
+        <div class="doc-meta">
+          <span class="doc-badge">Disclaimer</span>
+          <span class="doc-date">Last updated: January 2025</span>
+          <span class="doc-reading-time">⏱ 3 min read</span>
+        </div>
+
+        <div class="legal-section" id="d-general">
+          <div class="legal-section-num">01 — General Disclaimer</div>
+          <h2>This is a Personal Blog, Not Professional Advice</h2>
+          <p>Between Us & God is a personal faith and marriage blog written by one woman — a Nigerian Christian wife — sharing her own experiences, reflections, and faith journey. Everything published here is personal opinion and lived experience, not professional advice.</p>
+          <div class="legal-highlight">
+            <p><em>In plain terms:</em> I am not a marriage counsellor, therapist, pastor, or licensed professional of any kind. I am a wife who writes. Please read accordingly.</p>
+          </div>
+          <p>While we pray that the content here encourages, challenges, and blesses your marriage, nothing on this site should be taken as a substitute for professional guidance — especially in situations involving crisis, abuse, mental health, or serious relational dysfunction.</p>
+        </div>
+
+        <div class="legal-section" id="d-marriage">
+          <div class="legal-section-num">02 — Marriage & Relationship Content</div>
+          <h2>Not a Substitute for Professional Help</h2>
+          <p>The marriage content on this blog — including blog posts, series, downloads, and email content — is written for general encouragement and reflection. It is based on personal experience, Scripture, and the author's understanding of Christian marriage principles.</p>
+          <ul>
+            <li>This content does not constitute marriage counselling or therapy</li>
+            <li>It is not tailored to your specific relationship situation</li>
+            <li>It does not account for individual circumstances, trauma, or mental health conditions</li>
+            <li>It should not be used as the sole basis for major relationship decisions</li>
+          </ul>
+          <p>If you or your spouse are experiencing <strong>domestic abuse, violence, serious mental health issues, or a marriage crisis</strong>, please reach out to a qualified professional, your pastor, or an appropriate support organisation immediately. Your safety matters more than anything on this blog.</p>
+        </div>
+
+        <div class="legal-section" id="d-faith">
+          <div class="legal-section-num">03 — Faith & Scripture Content</div>
+          <h2>Perspective, Not Doctrine</h2>
+          <p>This blog is written from a personal Christian perspective — specifically Nigerian evangelical Christianity. Scripture passages quoted are interpreted and applied through the author's own faith lens and are not intended to represent official theological positions of any denomination or church.</p>
+          <ul>
+            <li>Scripture quotations are taken from publicly available Bible translations (NIV, ESV, NKJV)</li>
+            <li>Interpretations and applications are the author's own and may differ from your church's teaching</li>
+            <li>Readers are encouraged to read Scripture in full context and discuss with their own spiritual leaders</li>
+          </ul>
+          <div class="legal-highlight">
+            <p>We believe in the authority of Scripture. We do not claim to have all the answers. Our goal is always to point you back to God's Word — not to replace it.</p>
+          </div>
+        </div>
+
+        <div class="legal-section" id="d-affiliate">
+          <div class="legal-section-num">04 — Affiliate & Sponsored Content</div>
+          <h2>Honesty About Links & Partnerships</h2>
+          <p>From time to time, this blog may contain affiliate links — links to products or services where we earn a small commission if you make a purchase, at no extra cost to you. Where this is the case, it will always be disclosed clearly.</p>
+          <ul>
+            <li>We only recommend products and services we genuinely believe in</li>
+            <li>Affiliate relationships do not influence the editorial content of this blog</li>
+            <li>Sponsored posts, if any, will be clearly labelled as "Sponsored" or "Partnership"</li>
+            <li>We do not accept payment to write positive reviews of products or services</li>
+          </ul>
+        </div>
+
+        <div class="legal-section" id="d-accuracy">
+          <div class="legal-section-num">05 — Accuracy of Content</div>
+          <h2>We Do Our Best — But We're Human</h2>
+          <p>We take care to ensure the content published on this blog is accurate and thoughtfully written. However, we cannot guarantee that all information is current, complete, or error-free at all times.</p>
+          <p>If you notice an error, inaccuracy, or something that concerns you in any of our content, please <a href="contact.html" style="color:var(--green);text-decoration:none;">contact us</a> and we will review it promptly.</p>
+          <p>External links to third-party websites are provided for convenience only. We are not responsible for the content, accuracy, or practices of any external sites.</p>
+        </div>
+
+        <div class="legal-section" id="d-liability">
+          <div class="legal-section-num">06 — Limitation of Liability</div>
+          <h2>Our Liability</h2>
+          <p>To the fullest extent permitted by law, Between Us & God and its author shall not be liable for any loss, damage, or harm arising from your use of this website or reliance on any content published here — including but not limited to decisions made about your marriage, faith, or relationships based on content read on this blog.</p>
+          <p>By continuing to use this website, you acknowledge and agree to this limitation of liability.</p>
+        </div>
+
+        <div class="legal-contact">
+          <div class="lc-icon">🙏</div>
+          <div class="lc-text">
+            <div class="lc-title">Questions About This Disclaimer?</div>
+            <div class="lc-sub">If anything here is unclear or you have concerns about any content on this blog, please reach out. We're always willing to listen and clarify.</div>
+          </div>
+          <a href="contact.html" class="lc-link">Contact Us →</a>
+        </div>
+
+      </div><!-- /disclaimer -->
+
+
+      <!-- ─── TERMS OF USE ─── -->
+      <div class="legal-doc" id="doc-terms">
+
+        <div class="doc-meta">
+          <span class="doc-badge">Terms of Use</span>
+          <span class="doc-date">Last updated: January 2025</span>
+          <span class="doc-reading-time">⏱ 3 min read</span>
+        </div>
+
+        <div class="legal-section" id="t-agreement">
+          <div class="legal-section-num">01 — Agreement to Terms</div>
+          <h2>By Using This Site, You Agree</h2>
+          <p>By accessing or using <strong>betweenusandgod.com</strong>, you agree to be bound by these Terms of Use. If you do not agree with any part of these terms, please do not use this website.</p>
+          <p>We reserve the right to modify these terms at any time. Continued use of the site following any changes constitutes your acceptance of the revised terms.</p>
+        </div>
+
+        <div class="legal-section" id="t-content">
+          <div class="legal-section-num">02 — Intellectual Property</div>
+          <h2>Our Content Belongs to Us</h2>
+          <p>All content on this website — including blog posts, series, downloadable resources, graphics, logos, and design — is the intellectual property of Between Us & God unless otherwise stated.</p>
+          <ul>
+            <li>You may share individual posts on social media with proper credit and a link back to the original</li>
+            <li>You may quote short passages (up to 150 words) with clear attribution and a link to the original post</li>
+            <li>You may not reproduce full posts, series, or downloads on any other platform without written permission</li>
+            <li>You may not sell, redistribute, or claim ownership of any content from this site</li>
+          </ul>
+          <div class="legal-highlight">
+            <p>If you'd like to share our content more extensively, we're often open to it — just <a href="contact.html" style="color:var(--green);text-decoration:none;">ask us first</a>. We're friendly, we promise. 🌿</p>
+          </div>
+        </div>
+
+        <div class="legal-section" id="t-downloads">
+          <div class="legal-section-num">03 — Free Downloads</div>
+          <h2>Using Our Free Resources</h2>
+          <p>Our free downloadable resources (prayer guides, conversation starters, etc.) are provided for personal use only. When you download a resource:</p>
+          <ul>
+            <li>You may use it personally and share it freely with your spouse</li>
+            <li>You may print it for your own home use</li>
+            <li>You may not reproduce, resell, or redistribute it commercially</li>
+            <li>You may not remove our branding, name, or website URL from any downloadable file</li>
+          </ul>
+        </div>
+
+        <div class="legal-section" id="t-conduct">
+          <div class="legal-section-num">04 — Acceptable Use</div>
+          <h2>How We Expect You to Engage</h2>
+          <p>This is a faith community built on respect, grace, and the love of Christ. When engaging with this site — including through the contact form — you agree not to:</p>
+          <ul>
+            <li>Submit harmful, abusive, or hateful content through any forms or channels</li>
+            <li>Attempt to hack, disrupt, or interfere with the website in any way</li>
+            <li>Use this site to promote products, services, or competing platforms without permission</li>
+            <li>Misrepresent yourself or impersonate another person</li>
+            <li>Submit spam or unsolicited commercial messages</li>
+          </ul>
+          <p>We reserve the right to refuse service and block access to anyone who violates these standards.</p>
+        </div>
+
+        <div class="legal-section" id="t-links">
+          <div class="legal-section-num">05 — External Links</div>
+          <h2>Third-Party Links</h2>
+          <p>This blog may contain links to external websites, resources, or services. These are provided for your convenience and do not constitute an endorsement of those sites.</p>
+          <p>We are not responsible for the content, accuracy, privacy practices, or availability of any third-party website. Please review the terms and policies of any external site you visit.</p>
+        </div>
+
+        <div class="legal-section" id="t-governing">
+          <div class="legal-section-num">06 — Governing Law</div>
+          <h2>Jurisdiction</h2>
+          <p>These Terms of Use are governed by and construed in accordance with the laws of the Federal Republic of Nigeria. Any disputes arising from your use of this website shall be subject to the exclusive jurisdiction of the courts of Nigeria.</p>
+          <p>If any provision of these terms is found to be unenforceable, the remaining provisions will continue to apply in full.</p>
+        </div>
+
+        <div class="legal-contact">
+          <div class="lc-icon">📋</div>
+          <div class="lc-text">
+            <div class="lc-title">Questions About These Terms?</div>
+            <div class="lc-sub">We've tried to write these in plain language. If anything is unclear or you'd like to request permission to use our content, please get in touch.</div>
+          </div>
+          <a href="contact.html" class="lc-link">Contact Us →</a>
+        </div>
+
+      </div><!-- /terms -->
+
+    </main>
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="legal-sidebar">
+
+      <!-- Table of contents — updates with active doc -->
+      <div class="sidebar-nav" id="toc-privacy">
+        <div class="sidebar-nav-header">On This Page</div>
+        <ul class="sidebar-nav-list">
+          <li><a href="#pp-intro"><span>01</span> Introduction</a></li>
+          <li><a href="#pp-collect"><span>02</span> What We Collect</a></li>
+          <li><a href="#pp-use"><span>03</span> How We Use It</a></li>
+          <li><a href="#pp-third"><span>04</span> Third-Party Services</a></li>
+          <li><a href="#pp-rights"><span>05</span> Your Rights</a></li>
+          <li><a href="#pp-children"><span>06</span> Children's Privacy</a></li>
+          <li><a href="#pp-changes"><span>07</span> Policy Changes</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav" id="toc-disclaimer" style="display:none;">
+        <div class="sidebar-nav-header">On This Page</div>
+        <ul class="sidebar-nav-list">
+          <li><a href="#d-general"><span>01</span> General Disclaimer</a></li>
+          <li><a href="#d-marriage"><span>02</span> Marriage Content</a></li>
+          <li><a href="#d-faith"><span>03</span> Faith & Scripture</a></li>
+          <li><a href="#d-affiliate"><span>04</span> Affiliate Links</a></li>
+          <li><a href="#d-accuracy"><span>05</span> Accuracy</a></li>
+          <li><a href="#d-liability"><span>06</span> Liability</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-nav" id="toc-terms" style="display:none;">
+        <div class="sidebar-nav-header">On This Page</div>
+        <ul class="sidebar-nav-list">
+          <li><a href="#t-agreement"><span>01</span> Agreement to Terms</a></li>
+          <li><a href="#t-content"><span>02</span> Intellectual Property</a></li>
+          <li><a href="#t-downloads"><span>03</span> Free Downloads</a></li>
+          <li><a href="#t-conduct"><span>04</span> Acceptable Use</a></li>
+          <li><a href="#t-links"><span>05</span> External Links</a></li>
+          <li><a href="#t-governing"><span>06</span> Governing Law</a></li>
+        </ul>
+      </div>
+
+      <!-- Info box -->
+      <div class="sidebar-info">
+        <div class="sidebar-info-title">A Note From Us</div>
+        <p>We've written these pages as plainly as we possibly can. No walls of intimidating legal text — just honest, clear information about how this blog operates and what you can expect from us.</p>
+        <p>If anything is ever unclear, our inbox is always open. 🌿</p>
+      </div>
+
+      <!-- Other docs -->
+      <div class="sidebar-docs">
+        <div class="sidebar-docs-header">All Legal Documents</div>
+        <div class="doc-link-item" onclick="switchDocFromSidebar('privacy')">
+          <div class="doc-link-icon">🔒</div>
+          <div class="doc-link-text">
+            <div class="doc-link-name">Privacy Policy</div>
+            <div class="doc-link-date">Updated January 2025</div>
+          </div>
+        </div>
+        <div class="doc-link-item" onclick="switchDocFromSidebar('disclaimer')">
+          <div class="doc-link-icon">⚠️</div>
+          <div class="doc-link-text">
+            <div class="doc-link-name">Disclaimer</div>
+            <div class="doc-link-date">Updated January 2025</div>
+          </div>
+        </div>
+        <div class="doc-link-item" onclick="switchDocFromSidebar('terms')">
+          <div class="doc-link-icon">📋</div>
+          <div class="doc-link-text">
+            <div class="doc-link-name">Terms of Use</div>
+            <div class="doc-link-date">Updated January 2025</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Between Us & God</div>
+        <div class="footer-tagline">Faith · Marriage · Becoming</div>
+        <p class="footer-about">A Nigerian Christian wife writing real, honest, faith-filled reflections on marriage — for couples ready to grow together with God at the centre.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">📷</a>
+          <a href="#" class="social-btn">📘</a>
+          <a href="#" class="social-btn">📌</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="series.html">Series</a></li>
+          <li><a href="contact.html">Connect</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Topics</div>
+        <ul class="footer-links">
+          <li><a href="#">Faith & Marriage</a></li>
+          <li><a href="#">Communication</a></li>
+          <li><a href="#">Intimacy</a></li>
+          <li><a href="#">Prayer Life</a></li>
+          <li><a href="#">Becoming</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-links">
+          <li><a href="legal.html">Privacy Policy</a></li>
+          <li><a href="legal.html">Disclaimer</a></li>
+          <li><a href="legal.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Between Us & God · All rights reserved</span>
+      <span>Made with faith & love 🌿</span>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Switch document tabs
+    function switchDoc(doc, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.legal-doc').forEach(d => d.classList.remove('active'));
+      document.querySelectorAll('.sidebar-nav').forEach(t => t.style.display = 'none');
+      btn.classList.add('active');
+      document.getElementById('doc-' + doc).classList.add('active');
+      document.getElementById('toc-' + doc).style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Switch from sidebar doc links
+    function switchDocFromSidebar(doc) {
+      const tabMap = { privacy: 0, disclaimer: 1, terms: 2 };
+      const tabs = document.querySelectorAll('.tab-btn');
+      switchDoc(doc, tabs[tabMap[doc]]);
+    }
+
+    // Hamburger
+    function toggleMenu() {
+      const links = document.querySelector('.nav-links');
+      links.style.cssText = links.style.display === 'flex' ? '' :
